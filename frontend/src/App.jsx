@@ -4,8 +4,7 @@ import PredictionForm from './components/PredictionForm'
 import FilterBar from './components/FilterBar'
 import PredictionList from './components/PredictionList'
 import Dashboard from './components/Dashboard'
-
-const PRESET_CATEGORIES = ['Finance', 'Health', 'Personal', 'Politics', 'Science', 'Sports', 'Tech', 'Weather', 'Work']
+import { PRESET_CATEGORIES } from './constants'
 
 export default function App() {
   const [view, setView] = useState('journal')

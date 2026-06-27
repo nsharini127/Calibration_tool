@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { PRESET_CATEGORIES } from '../constants'
 
-const PRESETS = ['Personal', 'Finance', 'Tech', 'Sports', 'Weather', 'Work', 'Science', 'Politics', 'Health']
+const PRESETS = PRESET_CATEGORIES
 
 const EMPTY = { statement: '', category: 'Personal', customCategory: '', confidence: 70, deadline: '' }
 

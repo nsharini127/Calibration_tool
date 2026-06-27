@@ -4,6 +4,7 @@ import {
   Tooltip, ResponsiveContainer, BarChart, Bar, Cell, ReferenceLine,
 } from 'recharts'
 import { api } from '../api'
+import { PRESET_CATEGORIES } from '../constants'
 
 const REF_LINE = [{ x: 0, y: 0 }, { x: 1, y: 1 }]
 
@@ -112,15 +113,18 @@ export default function Dashboard() {
     bin_label: b.bin_label,
   }))
 
-  const catData = Object.entries(byCategory)
-    .filter(([, m]) => m.counts.resolved > 0)
-    .map(([cat, m]) => ({
-      name: cat,
-      bss: m.brier_skill_score != null
-        ? parseFloat((m.brier_skill_score * 100).toFixed(1))
-        : null,
-      resolved: m.counts.resolved,
-    }))
+  const allCategories = [...new Set([...PRESET_CATEGORIES, ...Object.keys(byCategory)])].sort()
+  const catData = allCategories
+    .map(cat => {
+      const m = byCategory[cat]
+      return {
+        name: cat,
+        bss: m?.brier_skill_score != null
+          ? parseFloat((m.brier_skill_score * 100).toFixed(1))
+          : null,
+        resolved: m?.counts.resolved ?? 0,
+      }
+    })
     .sort((a, b) => (b.bss ?? -Infinity) - (a.bss ?? -Infinity))
 
   const ocValueClass =
@@ -222,7 +226,7 @@ export default function Dashboard() {
       </div>
 
       {/* ── Per-category Brier Skill Score ─────────────────────── */}
-      {catData.length > 0 && (
+      {resolved > 0 && (
         <div className="card dash-chart-card">
           <h2 className="dash-section-title">Brier Skill Score by Category</h2>
           <p className="dash-caption">
