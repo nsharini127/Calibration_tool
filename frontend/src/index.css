@@ -526,3 +526,162 @@ input[type="range"].slider::-moz-range-thumb {
   margin-bottom: 4px;
   color: var(--text);
 }
+
+/* ── Model Calibration page ──────────────────────────────────────────── */
+
+.eval-upload-card { padding: 24px; }
+
+.eval-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.eval-file-label {
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+}
+
+.eval-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.eval-paste-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.eval-paste-textarea {
+  font-family: 'Menlo', 'Consolas', monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  resize: vertical;
+  outline: none;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.eval-paste-textarea:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(79,101,216,0.12);
+}
+
+.eval-paste-btn { align-self: flex-start; }
+
+.eval-status {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* Interpretive sentence */
+.eval-interp-card {
+  padding: 14px 20px;
+  border-left: 3px solid var(--accent);
+}
+.eval-interp-text {
+  font-size: 0.9375rem;
+  color: var(--text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Metrics two-column row */
+.eval-metrics-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 600px) {
+  .eval-metrics-row { grid-template-columns: 1fr; }
+}
+
+.eval-card-caption { margin-bottom: 12px; }
+
+.eval-metric-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eval-metric-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eval-temp-row { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+.eval-metric-label {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.eval-metric-val {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.eval-val-muted { color: var(--text-muted); font-weight: 400; }
+
+.eval-delta-badge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 99px;
+  margin-left: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.eval-delta-good { background: var(--green-dim); color: var(--green); }
+.eval-delta-bad  { background: var(--red-dim);   color: var(--red);   }
+
+/* Chart legend */
+.eval-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.eval-legend-line {
+  display: inline-block;
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.eval-legend-dashed {
+  background: none;
+  border-top: 2px dashed #9ca3af;
+  height: 0;
+  border-radius: 0;
+}

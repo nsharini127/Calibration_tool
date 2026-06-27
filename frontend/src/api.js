@@ -31,4 +31,14 @@ export const api = {
   getAnalytics: () => request('/analytics'),
 
   getAnalyticsByCategory: () => request('/analytics/by-category'),
+
+  evaluateModel: async (formData) => {
+    // Cannot use request() here — browser must set Content-Type with multipart boundary.
+    const res = await fetch(`${BASE}/evaluate`, { method: 'POST', body: formData })
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}))
+      throw new Error(body.detail || `HTTP ${res.status}`)
+    }
+    return res.json()
+  },
 }

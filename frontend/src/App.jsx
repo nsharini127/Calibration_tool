@@ -4,6 +4,7 @@ import PredictionForm from './components/PredictionForm'
 import FilterBar from './components/FilterBar'
 import PredictionList from './components/PredictionList'
 import Dashboard from './components/Dashboard'
+import ModelCalibration from './components/ModelCalibration'
 import { PRESET_CATEGORIES } from './constants'
 
 export default function App() {
@@ -76,11 +77,19 @@ export default function App() {
             >
               Dashboard
             </button>
+            <button
+              className={`nav-tab${view === 'calibration' ? ' active' : ''}`}
+              onClick={() => setView('calibration')}
+            >
+              Model Calibration
+            </button>
           </nav>
         </div>
       </header>
 
-      {view === 'dashboard' ? (
+      {view === 'calibration' ? (
+        <ModelCalibration />
+      ) : view === 'dashboard' ? (
         <Dashboard />
       ) : (
         <main className="main">
