@@ -5,6 +5,8 @@ import FilterBar from './components/FilterBar'
 import PredictionList from './components/PredictionList'
 import Dashboard from './components/Dashboard'
 
+const PRESET_CATEGORIES = ['Finance', 'Health', 'Personal', 'Politics', 'Science', 'Sports', 'Tech', 'Weather', 'Work']
+
 export default function App() {
   const [view, setView] = useState('journal')
   const [predictions, setPredictions] = useState([])
@@ -37,7 +39,7 @@ export default function App() {
   }, [predictions, filters])
 
   const categories = useMemo(
-    () => [...new Set(predictions.map(p => p.category))].sort(),
+    () => [...new Set([...PRESET_CATEGORIES, ...predictions.map(p => p.category)])].sort(),
     [predictions],
   )
 
